@@ -31,7 +31,7 @@ use x11rb::{COPY_DEPTH_FROM_PARENT, COPY_FROM_PARENT, CURRENT_TIME, NONE};
 const HANDOVER_WAIT: Duration = Duration::from_secs(5);
 /// How long a transfer in pieces may go without the app that pastes asking for the next piece.
 const PIECE_WAIT: Duration = Duration::from_secs(10);
-/// The largest piece sent in one request, VectorCraft's own limit: smaller pieces when the server
+/// The largest piece sent in one request, ZankaVector's own limit: smaller pieces when the server
 /// takes smaller requests.
 const MAX_PIECE: usize = 256 << 10;
 /// The most pairs of a `MULTIPLE` request answered (untrusted data).

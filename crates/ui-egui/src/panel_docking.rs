@@ -404,7 +404,7 @@ fn first_dock_panel(layout: &Layout<String>, except: &str) -> Option<String> {
     in_columns(false).or_else(|| in_columns(true))
 }
 
-/// The docking commands VectorCraft handles here: `window.panel` (the Window menu), its own
+/// The docking commands ZankaVector handles here: `window.panel` (the Window menu), its own
 /// `window.panel.collapse`, `window.panel.cycleOptions`, `window.panels.peek` and
 /// `window.collapseDock`, and the shared panel commands. Workspaces stay [`crate::workspaces`]'.
 pub(crate) fn command(app: &mut VectorcraftApp, id: &str, params: &Value) -> Option<Result<Value, String>> {
@@ -468,7 +468,7 @@ fn ui_dock(app: &mut VectorcraftApp, params: &Value) -> Result<Value, String> {
             let open = params.get("open").and_then(Value::as_bool).ok_or("open must be true or false")?;
             shared_command(app, "window.panel.minimize", &json!({"panel": panel, "minimized": !open}))
         }
-        "resizeStack" | "resizeSplit" => Err(format!("ui.dock `{operation}` is not available in VectorCraft")),
+        "resizeStack" | "resizeSplit" => Err(format!("ui.dock `{operation}` is not available in ZankaVector")),
         other => Err(format!("unknown ui.dock operation `{other}`")),
     }
 }
@@ -620,7 +620,7 @@ pub(crate) fn collapse_dock(app: &mut VectorcraftApp, collapsed: Option<bool>) -
     Ok(json!(iconic))
 }
 
-/// Where `window.panel.float` and `window.panel.dock` put a panel by the parameters VectorCraft
+/// Where `window.panel.float` and `window.panel.dock` put a panel by the parameters ZankaVector
 /// gave them before its panels moved to the framework's layout.
 enum Legacy {
     /// `onto` (a tab of the group holding `anchor`, which floats unless the panel docks), `above`
@@ -635,7 +635,7 @@ enum Legacy {
     Column(usize),
 }
 
-/// The VectorCraft-only parameters of `window.panel.float` / `window.panel.dock`, taken out of
+/// The ZankaVector-only parameters of `window.panel.float` / `window.panel.dock`, taken out of
 /// `fields` so the shared parser reads the rest.
 #[derive(Default)]
 struct Extra {
@@ -719,7 +719,7 @@ fn take_legacy(id: &str, fields: &mut serde_json::Map<String, Value>) -> Result<
     Ok(Extra { legacy, minimized, side })
 }
 
-/// `window.panel.float` and `window.panel.dock`: the shared commands, with VectorCraft's own
+/// `window.panel.float` and `window.panel.dock`: the shared commands, with ZankaVector's own
 /// parameters ([`Legacy`], `collapsed`, `side`) done in the same change.
 fn float_or_dock(app: &mut VectorcraftApp, id: &str, params: &Value) -> Result<Value, String> {
     let mut params = if params.is_null() { json!({}) } else { params.clone() };
@@ -855,7 +855,7 @@ impl Legacy {
     }
 }
 
-/// Command params with VectorCraft's panel names resolved (a panel id or English name, in any
+/// Command params with ZankaVector's panel names resolved (a panel id or English name, in any
 /// case, or a panel id made at run time).
 fn resolve_panels(params: &Value) -> Result<Value, String> {
     let mut params = if params.is_null() { json!({}) } else { params.clone() };
@@ -900,7 +900,7 @@ struct Params {
 }
 
 /// A shared panel command (`window.panel.layout`, `.move`, `.activate`, `.close`, `.minimize`,
-/// `.float`, `.dock`) on the workspace, all or nothing. VectorCraft resolves panel names, shows a
+/// `.float`, `.dock`) on the workspace, all or nothing. ZankaVector resolves panel names, shows a
 /// hidden or new panel before moving, floating or docking it, and returns a floated panel to its
 /// dock place on Dock Panel.
 fn shared_command(app: &mut VectorcraftApp, id: &str, params: &Value) -> Result<Value, String> {

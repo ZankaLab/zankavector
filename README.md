@@ -1,3 +1,13 @@
+# ZankaVector
+
+**ZankaVector** is part of **ZankaStudios** (Illustrator-style). It is a fork of [VectorCraft](https://github.com/storytold/vectorcraft) by the ArtCraft Team (MIT OR Apache-2.0) with its own name, icon and branding; ZankaStudios is not affiliated with ArtCraft. See [NOTICE](NOTICE).
+
+Build: `cargo build --release -p vectorcraft` (the program is `zankavector.exe`). Upstream updates: `git fetch upstream && git merge upstream/main`.
+
+The upstream README follows.
+
+---
+
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>
